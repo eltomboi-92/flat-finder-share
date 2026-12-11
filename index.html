@@ -1,3 +1,6 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="0; url=https://flat-finder-jade.vercel.app/"><title>Flat finder</title></head>
-<body style="font:16px system-ui;padding:24px">The flat finder has moved: <a href="https://flat-finder-jade.vercel.app/">https://flat-finder-jade.vercel.app/</a></body></html>
+<title>Flat finder</title></head>
+<body style="font:16px system-ui;padding:24px">The flat finder has moved: <a id="go" href="https://flat-finder-jade.vercel.app/">https://flat-finder-jade.vercel.app/</a>
+<script>/* carry flats hidden here (old address) over to the new page's shared list */
+let ids=[];try{ids=JSON.parse(localStorage.getItem('ff-hidden')||'[]').filter(n=>/^\d+$/.test(n));}catch(e){}
+const to='https://flat-finder-jade.vercel.app/'+(ids.length?'#hide='+ids.join(','):'');document.getElementById('go').href=to;location.replace(to);</script></body></html>
